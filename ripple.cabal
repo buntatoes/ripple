@@ -1,0 +1,59 @@
+cabal-version:      3.0
+name:               ripple
+version:            0.1.0
+synopsis:           Multi-repo status matrix and topological H ripple-test runner
+description:
+  Fast, standalone multi-repository workspace status, dependency graph,
+  hygiene doctor, and topological parallel test runner built strictly on
+  GHC boot libraries across Linux, FreeBSD, macOS, and Windows.
+license:            MIT
+license-file:       LICENSE
+author:             buntatoes
+maintainer:         buntatoes
+copyright:          Copyright (c) 2026 buntatoes
+homepage:           https://github.com/buntatoes/ripple
+bug-reports:        https://github.com/buntatoes/ripple/issues
+category:           Development
+build-type:         Simple
+extra-doc-files:
+  CHANGELOG.md
+  README.md
+
+source-repository head
+  type:     git
+  location: https://github.com/buntatoes/ripple.git
+
+executable ripple
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  default-language: GHC2021
+  other-modules:
+    Ripple.Cli
+    Ripple.Discovery
+    Ripple.Git
+    Ripple.Graph
+    Ripple.Manifest
+    Ripple.Platform
+    Ripple.Render
+    Ripple.Runner
+    Ripple.Tests
+    Ripple.Types
+  build-depends:
+    base       >= 4.20 && < 5,
+    bytestring >= 0.11 && < 0.13,
+    containers >= 0.6  && < 0.9,
+    directory  >= 1.3  && < 1.4,
+    filepath   >= 1.4  && < 1.6,
+    process    >= 1.6  && < 1.7,
+    stm        >= 2.5  && < 2.6,
+    text       >= 2.0  && < 2.2
+  if !os(windows)
+    build-depends:
+      unix     >= 2.7  && < 2.9
+  ghc-options:
+    -threaded
+    -rtsopts
+    -with-rtsopts=-N
+    -Wall
+    -fhide-source-paths
+    -optP-P

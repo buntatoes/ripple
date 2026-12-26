@@ -1,0 +1,9 @@
+build/
+bin/ripple
+bin/ripple.exe
+dist-newstyle/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+.ripple-logs/
