@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ripple
+GenericName=Workspace Test Runner
+Comment=Multi-repository status matrix, dependency graph, doctor, and streaming test runner
+TryExec=ripple
+Exec=ripple-launch
+Icon=ripple
+Terminal=true
+Categories=Development;
+Keywords=ripple;git;workspace;test;dependency;graph;haskell;
